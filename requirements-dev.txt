@@ -1,0 +1,4 @@
+# Dependencias para desarrollo y pruebas (todas las de los tres servicios + pytest)
+-r auth-service/requirements.txt
+-r ordenes-service/requirements.txt
+pytest==8.3.5

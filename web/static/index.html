@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16243a">
+  <title>GestiTaller · Gestión del taller</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/estilos.css">
+  <script src="/aplicacion.js" defer></script>
+</head>
+<body>
+  <!-- ===== Inicio de sesión ===== -->
+  <section id="pantalla-login" class="login" hidden>
+    <div class="login-escena">
+      <div class="logo logo-claro"><span class="logo-marca" data-icono="llave"></span><span>GestiTaller</span></div>
+      <div class="login-mensaje">
+        <div id="placa-login"></div>
+        <h1>Cada coche, en su fase. Cada orden, con su importe.</h1>
+        <p>Recepción abre la orden, el mecánico registra horas y piezas, y el cliente ve cómo va su coche sin llamar al taller.</p>
+      </div>
+      <ol class="login-fases" aria-label="Fases de una reparación">
+        <li>Recibida</li><li>Diagnóstico</li><li>Reparación</li><li>Finalizada</li><li>Entregada</li>
+      </ol>
+    </div>
+    <div class="login-panel">
+      <form id="form-login" class="login-form">
+        <h2>Entrar en el taller</h2>
+        <p class="texto-suave">Usa la cuenta que te ha dado el administrador.</p>
+        <label class="campo">Correo electrónico <input name="email" type="email" required autocomplete="username" placeholder="nombre@taller.es"></label>
+        <label class="campo">Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+        <p id="error-login" class="error-texto" role="alert" hidden></p>
+        <button class="boton boton-principal boton-ancho" type="submit">Entrar</button>
+        <p class="nota">Primer acceso: <code>admin@taller.es</code> con la contraseña de <code>ADMIN_PASSWORD</code> del fichero <code>.env</code>.</p>
+        <p class="cambio-form">¿Eres cliente y aún no tienes cuenta? <button type="button" class="enlace" data-ir-form="registro">Crea tu cuenta</button></p>
+      </form>
+
+      <form id="form-registro" class="login-form" hidden>
+        <h2>Crea tu cuenta de cliente</h2>
+        <p class="texto-suave">Para comprobar que eres tú, usa el DNI que diste en el taller y la matrícula de tu coche.</p>
+        <div class="fila-2">
+          <label class="campo">DNI o NIE <input name="dni" required autocomplete="off" placeholder="12345678Z"></label>
+          <label class="campo">Matrícula <input name="matricula" required autocomplete="off" placeholder="1234 BCD"></label>
+        </div>
+        <label class="campo">Correo electrónico <input name="email" type="email" required autocomplete="email" placeholder="tu@correo.es"></label>
+        <label class="campo">Contraseña <input name="password" type="password" required minlength="8" autocomplete="new-password"><span class="campo-ayuda">Mínimo 8 caracteres, con letras y números.</span></label>
+        <p id="error-registro" class="error-texto" role="alert" hidden></p>
+        <button class="boton boton-principal boton-ancho" type="submit">Crear cuenta</button>
+        <p class="cambio-form">¿Ya tienes cuenta? <button type="button" class="enlace" data-ir-form="login">Inicia sesión</button></p>
+      </form>
+      <a class="enlace-docs" href="/docs.html" target="_blank" rel="noopener"><span data-icono="documento"></span>Documentación de la API</a>
+    </div>
+  </section>
+
+  <!-- ===== Aplicación ===== -->
+  <div id="app" class="layout" hidden>
+    <aside class="lateral" aria-label="Menú principal">
+      <div class="logo"><span class="logo-marca" data-icono="llave"></span><span>GestiTaller</span></div>
+      <nav id="nav" class="nav"></nav>
+      <div class="lateral-pie">
+        <a class="nav-boton" href="/docs.html" target="_blank" rel="noopener"><span data-icono="documento"></span>Documentación API</a>
+        <div class="tarjeta-usuario">
+          <button type="button" id="mi-cuenta" class="mi-cuenta" title="Mi cuenta">
+            <span class="avatar" id="avatar"></span>
+            <span class="tarjeta-usuario-texto"><strong id="nombre-usuario"></strong><span id="rol-usuario"></span></span>
+          </button>
+          <button type="button" id="cerrar-sesion" class="boton-icono" title="Cerrar sesión" aria-label="Cerrar sesión"><span data-icono="salir"></span></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="principal">
+      <header class="cabecera">
+        <div>
+          <h1 id="titulo-vista"></h1>
+          <p id="subtitulo-vista" class="texto-suave"></p>
+        </div>
+        <div id="acciones-cabecera" class="acciones-cabecera"></div>
+      </header>
+      <div id="contenido" class="contenido"></div>
+    </main>
+  </div>
+
+  <!-- ===== Panel lateral: detalle de una orden ===== -->
+  <div id="cajon" class="cajon-fondo" hidden>
+    <aside class="cajon" role="dialog" aria-modal="true" aria-labelledby="cajon-titulo">
+      <div class="cajon-cabeza">
+        <div id="cajon-titulo" class="cajon-titulo"></div>
+        <button type="button" class="boton-icono boton-icono-claro" id="cerrar-cajon" aria-label="Cerrar"><span data-icono="cerrar"></span></button>
+      </div>
+      <div id="cajon-cuerpo" class="cajon-cuerpo"></div>
+    </aside>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
