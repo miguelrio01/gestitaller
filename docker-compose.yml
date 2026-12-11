@@ -1,0 +1,79 @@
+# Levanta el sistema completo:  docker compose up --build
+# Requiere un fichero .env (copia .env.example y cambia los valores).
+
+x-jwt: &jwt
+  JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el fichero .env}
+
+services:
+  auth-service:
+    build: ./auth-service
+    container_name: gestitaller-auth
+    environment:
+      <<: *jwt
+      JWT_EXP_MINUTES: ${JWT_EXP_MINUTES:-60}
+      DB_PATH: /app/data/auth.db
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@taller.es}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Define ADMIN_PASSWORD en el fichero .env}
+      # Para el registro de clientes, auth-service consulta a clientes-service
+      CLIENTES_URL: http://clientes-service:5002
+    ports:
+      - "5001:5001"
+    volumes:
+      - auth-data:/app/data
+    restart: unless-stopped
+
+  clientes-service:
+    build: ./clientes-service
+    container_name: gestitaller-clientes
+    environment:
+      <<: *jwt
+      DB_PATH: /app/data/clientes.db
+    ports:
+      - "5002:5002"
+    volumes:
+      - clientes-data:/app/data
+    restart: unless-stopped
+
+  ordenes-service:
+    build: ./ordenes-service
+    container_name: gestitaller-ordenes
+    environment:
+      <<: *jwt
+      DB_PATH: /app/data/ordenes.db
+      # Dentro de la red de docker-compose cada servicio se resuelve por su nombre
+      CLIENTES_URL: http://clientes-service:5002
+      AUTH_URL: http://auth-service:5001
+      TARIFA_HORA: ${TARIFA_HORA:-45}
+    ports:
+      - "5003:5003"
+    volumes:
+      - ordenes-data:/app/data
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      clientes-service:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Ampliación: API Gateway + interfaz web con un único punto de entrada (puerto 8080)
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: gestitaller-gateway
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web/static:/usr/share/nginx/html:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      clientes-service:
+        condition: service_healthy
+      ordenes-service:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  auth-data:
+  clientes-data:
+  ordenes-data:

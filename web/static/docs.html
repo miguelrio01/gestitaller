@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GestiTaller · Documentación API</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    body { margin: 0; font-family: "Barlow", "Segoe UI", system-ui, sans-serif; }
+    .barra { background: #16243a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .barra a { color: #ffc21a; text-decoration: none; font-weight: 600; }
+    .topbar { display: none; }
+  </style>
+</head>
+<body>
+  <div class="barra"><strong>GestiTaller · Documentación interactiva de la API</strong><a href="/">← Volver a la aplicación</a></div>
+  <div id="swagger"></div>
+  <noscript>Activa JavaScript para ver la documentación.</noscript>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: "/openapi.json",
+      dom_id: "#swagger",
+      persistAuthorization: true,
+      docExpansion: "list",
+      tryItOutEnabled: true,
+      // Si ya has iniciado sesión en la aplicación, se reutiliza el token
+      onComplete: () => {
+        const token = sessionStorage.getItem("token");
+        if (token) window.ui.preauthorizeApiKey("bearerAuth", token);
+      },
+    });
+  </script>
+</body>
+</html>
