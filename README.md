@@ -13,6 +13,17 @@ API REST en Python que digitaliza el día a día de un taller: usuarios y roles,
 | Despliegue | Un Dockerfile por servicio + `docker-compose.yml` (con API Gateway nginx) |
 | Calidad | 101 pruebas con pytest + integración continua con GitHub Actions |
 
+## Contenido de la entrega
+
+| Se pide | Dónde está |
+|---|---|
+| Proyecto Python | `auth-service/`, `clientes-service/`, `ordenes-service/`, `web/` y `scripts/` |
+| `requirements.txt` | En la raíz (`requirements.txt`, todas las librerías) y uno por microservicio |
+| `Dockerfile` | Uno por microservicio (`auth-service/Dockerfile`, `clientes-service/Dockerfile`, `ordenes-service/Dockerfile`), orquestados con `docker-compose.yml` |
+| Presentación | `docs/GestiTaller_presentacion.pptx` y `docs/GestiTaller_presentacion.pdf` |
+
+Al ser una arquitectura de microservicios, cada servicio se empaqueta por separado con su propio Dockerfile y sus propias dependencias.
+
 ## Arranque rápido en Windows (doble clic)
 
 | Archivo | Qué hace |
